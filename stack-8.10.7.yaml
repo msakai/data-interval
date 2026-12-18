@@ -2,4 +2,16 @@ resolver: lts-18.28
 packages:
 - .
 extra-deps:
-- extended-reals-0.2.7.0
+- bifunctor-classes-compat-0.1.1
+- ChasingBottoms-1.3.1.17
+- data-array-byte-0.1.0.2
+- extended-reals-0.2.8.0
+- foldable1-classes-compat-0.1.3
+- hashable-1.3.5.0
+- lattices-2.2.1.1
+- OneTuple-0.4.3
+- QuickCheck-2.17.1.0
+flags:
+  OneTuple:
+    base-ge-4-15: false
+    base-ge-4-16: false

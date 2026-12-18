@@ -16,6 +16,7 @@ import Data.Ratio
 import Data.Typeable (cast)
 import qualified Data.Map as Map
 import Data.Map (Map)
+import Data.Ord
 import qualified Data.Set as Set
 import Data.Set (Set)
 
@@ -826,6 +827,10 @@ prop_negate_negate =
 prop_negate_mult =
   forAll arbitrary $ \r ->
     r * Interval.singleton (-1 :: Int) === negate r
+
+prop_negate_mult_down =
+  forAll arbitrary $ \r ->
+    r * Interval.singleton (Down (-1 :: Int)) === negate r
 
 {--------------------------------------------------------------------
   Fractional
