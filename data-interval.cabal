@@ -94,7 +94,6 @@ Test-suite test-interval
      , tasty-hunit >=0.9 && <0.11
      , tasty-quickcheck >=0.8.1 && <0.12
      , tasty-th
-     , HUnit
      , QuickCheck >=2.5 && <3
      , quickcheck-classes-base
   if flag(lattices)
