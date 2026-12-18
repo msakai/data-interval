@@ -823,6 +823,10 @@ prop_negate_negate =
   forAll intervals $ \a ->
     negate (negate a) == a
 
+prop_negate_mult =
+  forAll arbitrary $ \r ->
+    r * Interval.singleton (-1 :: Int) === negate r
+
 {--------------------------------------------------------------------
   Fractional
 --------------------------------------------------------------------}
