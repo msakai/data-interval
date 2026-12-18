@@ -234,10 +234,6 @@ upperBound = fst . upperBound'
 whole :: Ord r => Interval r
 whole = interval (NegInf, Open) (PosInf, Open)
 
--- | singleton set [x,x]
-singleton :: Ord r => r -> Interval r
-singleton x = interval (Finite x, Closed) (Finite x, Closed)
-
 -- | intersection of two intervals
 intersection :: forall r. Ord r => Interval r -> Interval r -> Interval r
 intersection i1 i2 = interval
@@ -298,17 +294,6 @@ hull i1 i2 = interval
 -- @since 0.6.0
 hulls :: Ord r => [Interval r] -> Interval r
 hulls = foldl' hull empty
-
--- | Is the interval empty?
-null :: Ord r => Interval r -> Bool
-null i =
-  case x1 `compare` x2 of
-    EQ -> assert (in1 == Closed && in2 == Closed) False
-    LT -> False
-    GT -> True
-  where
-    (x1, in1) = lowerBound' i
-    (x2, in2) = upperBound' i
 
 -- | Is the interval single point?
 --

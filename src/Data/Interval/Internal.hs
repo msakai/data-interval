@@ -11,6 +11,8 @@ module Data.Interval.Internal
   , interval
   , fromUnorderedBounds
   , empty
+  , null
+  , singleton
   , restrictMapKeysToInterval
   , withoutMapKeysFromInterval
   , intersectionSetAndInterval
@@ -30,6 +32,7 @@ import qualified Data.Map as Map
 import Data.Map (Map)
 import qualified Data.Set as Set
 import Data.Set (Set)
+import Prelude hiding (null)
 
 -- | Boundary of an interval may be
 -- open (excluding an endpoint) or closed (including an endpoint).
@@ -198,6 +201,16 @@ instance Hashable r => Hashable (Interval r) where
 -- | empty (contradicting) interval
 empty :: Ord r => Interval r
 empty = Empty
+
+-- | Is the interval empty?
+null :: Ord r => Interval r -> Bool
+null = \case
+  Empty -> True
+  _ -> False
+
+-- | singleton set [x,x]
+singleton :: Ord r => r -> Interval r
+singleton = Point
 
 -- | smart constructor for 'Interval'
 interval

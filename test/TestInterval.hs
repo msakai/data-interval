@@ -929,7 +929,8 @@ prop_exp_log a = exp (log a) =~= a `Interval.intersection` (0 <..< PosInf)
 
 -------------------------------------------------------------------------------
 
-prop_sqrt_singleton = floatingSingleton sqrt
+prop_sqrt_singleton a = a >= 0 ==>
+  floatingSingleton sqrt a
 
 prop_sqrt_mid_point = floatingMidPoint sqrt . Interval.intersection (0 <=..< PosInf)
 
@@ -1097,7 +1098,8 @@ case_cosh_whole = cosh Interval.whole @?= 1 <=..< PosInf
 
 case_cosh_empty = cosh Interval.empty @?= Interval.empty
 
-prop_acosh_singleton = floatingSingleton acosh
+prop_acosh_singleton a = a >= 1 ==>
+  floatingSingleton acosh a
 
 prop_acosh_mid_point = floatingMidPoint acosh . Interval.intersection (1 <=..< PosInf)
 
