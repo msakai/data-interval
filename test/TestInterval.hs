@@ -979,6 +979,7 @@ prop_pow_mid_point a' b' = case (Interval.pickup a, Interval.pickup b) of
       x <- try (evaluate (a ** b))
       return $ case x of
         Left LossOfPrecision -> discard
+        Left{} -> False
         Right c -> distance z c < Finite (1e-10 * (1 `max` abs z))
   where
     -- for larger intervals the loss of precision becomes exponentially huge
@@ -1049,6 +1050,7 @@ prop_tan_mid_point a = case Interval.pickup a of
       x <- try (evaluate (tan a))
       return $ case x of
         Left LossOfPrecision -> discard
+        Left{} -> False
         Right c -> distance z c < Finite (1e-10 * (1 `max` abs z))
 
 case_tan_whole = tan Interval.whole @?= Interval.whole
