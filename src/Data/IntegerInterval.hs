@@ -62,6 +62,8 @@ module Data.IntegerInterval
   , intersections
   , hull
   , hulls
+  , pointwiseMin
+  , pointwiseMax
 
   -- * Map
   , mapMonotonic
@@ -208,8 +210,10 @@ singleton x = Finite x <=..<= Finite x
 
 -- | Intersection of two intervals
 intersection :: IntegerInterval -> IntegerInterval -> IntegerInterval
-intersection x1 x2 =
-  max (lowerBound x1) (lowerBound x2) <=..<= min (upperBound x1) (upperBound x2)
+intersection x1 x2
+  | null x1 = empty
+  | null x2 = empty
+  | otherwise = max (lowerBound x1) (lowerBound x2) <=..<= min (upperBound x1) (upperBound x2)
 
 -- | Intersection of a list of intervals.
 intersections :: [IntegerInterval] -> IntegerInterval
@@ -220,12 +224,25 @@ hull :: IntegerInterval -> IntegerInterval -> IntegerInterval
 hull x1 x2
   | null x1 = x2
   | null x2 = x1
-hull x1 x2 =
-  min (lowerBound x1) (lowerBound x2) <=..<= max (upperBound x1) (upperBound x2)
+  | otherwise = min (lowerBound x1) (lowerBound x2) <=..<= max (upperBound x1) (upperBound x2)
 
 -- | Convex hull of a list of intervals.
 hulls :: [IntegerInterval] -> IntegerInterval
 hulls = foldl' hull empty
+
+-- | Pointwise minimum of two intervals, \( \{ \min(x, y) \mid x \in X, y \in Y  \} \).
+pointwiseMin :: IntegerInterval -> IntegerInterval -> IntegerInterval
+pointwiseMin x1 x2
+  | null x1 = empty
+  | null x2 = empty
+  | otherwise = min (lowerBound x1) (lowerBound x2) <=..<= min (upperBound x1) (upperBound x2)
+
+-- | Pointwise maximum of two intervals, \( \{ \max(x, y) \mid x \in X, y \in Y  \} \).
+pointwiseMax :: IntegerInterval -> IntegerInterval -> IntegerInterval
+pointwiseMax x1 x2
+  | null x1 = empty
+  | null x2 = empty
+  | otherwise = max (lowerBound x1) (lowerBound x2) <=..<= max (upperBound x1) (upperBound x2)
 
 -- | @mapMonotonic f i@ is the image of @i@ under @f@, where @f@ must be a strict monotone function.
 mapMonotonic :: (Integer -> Integer) -> IntegerInterval -> IntegerInterval

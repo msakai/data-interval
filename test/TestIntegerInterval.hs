@@ -183,6 +183,28 @@ prop_hulls_two_elems =
     IntegerInterval.hulls [a,b] == IntegerInterval.hull a b
 
 {--------------------------------------------------------------------
+  pointwiseMin / pointwiseMax
+--------------------------------------------------------------------}
+
+prop_pointwiseMin =
+  forAll integerIntervals $ \as ->
+  forAll integerIntervals $ \bs ->
+  forAll arbitrary $ \a ->
+  forAll arbitrary $ \b ->
+      min a b `IntegerInterval.member` IntegerInterval.pointwiseMin
+        (as `IntegerInterval.hull` IntegerInterval.singleton a)
+        (bs `IntegerInterval.hull` IntegerInterval.singleton b)
+
+prop_pointwiseMax =
+  forAll integerIntervals $ \as ->
+  forAll integerIntervals $ \bs ->
+  forAll arbitrary $ \a ->
+  forAll arbitrary $ \b ->
+      max a b `IntegerInterval.member` IntegerInterval.pointwiseMax
+        (as `IntegerInterval.hull` IntegerInterval.singleton a)
+        (bs `IntegerInterval.hull` IntegerInterval.singleton b)
+
+{--------------------------------------------------------------------
   member
 --------------------------------------------------------------------}
 

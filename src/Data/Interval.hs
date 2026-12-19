@@ -66,6 +66,8 @@ module Data.Interval
   , intersections
   , hull
   , hulls
+  , pointwiseMin
+  , pointwiseMax
 
   -- * Map
   , mapMonotonic
@@ -232,26 +234,30 @@ whole = interval (NegInf, Open) (PosInf, Open)
 
 -- | Intersection of two intervals
 intersection :: forall r. Ord r => Interval r -> Interval r -> Interval r
-intersection i1 i2 = interval
-  (maxLB (lowerBound' i1) (lowerBound' i2))
-  (minUB (upperBound' i1) (upperBound' i2))
-  where
-    maxLB :: (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
-    maxLB (x1,in1) (x2,in2) =
-      ( max x1 x2
-      , case x1 `compare` x2 of
-          EQ -> in1 `min` in2
-          LT -> in2
-          GT -> in1
-      )
-    minUB :: (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
-    minUB (x1,in1) (x2,in2) =
-      ( min x1 x2
-      , case x1 `compare` x2 of
-          EQ -> in1 `min` in2
-          LT -> in1
-          GT -> in2
-      )
+intersection i1 i2
+  | null i1 = empty
+  | null i2 = empty
+  | otherwise = interval
+    (maxLB (lowerBound' i1) (lowerBound' i2))
+    (minUB (upperBound' i1) (upperBound' i2))
+
+maxLB :: Ord r => (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
+maxLB (x1,in1) (x2,in2) =
+  ( max x1 x2
+  , case x1 `compare` x2 of
+      EQ -> in1 `min` in2
+      LT -> in2
+      GT -> in1
+  )
+
+minUB :: Ord r => (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
+minUB (x1,in1) (x2,in2) =
+  ( min x1 x2
+  , case x1 `compare` x2 of
+      EQ -> in1 `min` in2
+      LT -> in1
+      GT -> in2
+  )
 
 -- | Intersection of a list of intervals.
 --
@@ -261,35 +267,54 @@ intersections = foldl' intersection whole
 
 -- | Convex hull of two intervals
 hull :: forall r. Ord r => Interval r -> Interval r -> Interval r
-hull x1 x2
-  | null x1 = x2
-  | null x2 = x1
-hull i1 i2 = interval
-  (minLB (lowerBound' i1) (lowerBound' i2))
-  (maxUB (upperBound' i1) (upperBound' i2))
-  where
-    maxUB :: (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
-    maxUB (x1,in1) (x2,in2) =
-      ( max x1 x2
-      , case x1 `compare` x2 of
-          EQ -> in1 `max` in2
-          LT -> in2
-          GT -> in1
-      )
-    minLB :: (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
-    minLB (x1,in1) (x2,in2) =
-      ( min x1 x2
-      , case x1 `compare` x2 of
-          EQ -> in1 `max` in2
-          LT -> in1
-          GT -> in2
-      )
+hull i1 i2
+  | null i1 = i2
+  | null i2 = i1
+  | otherwise = interval
+    (minLB (lowerBound' i1) (lowerBound' i2))
+    (maxUB (upperBound' i1) (upperBound' i2))
 
--- | convex hull of a list of intervals.
+maxUB :: Ord r => (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
+maxUB (x1,in1) (x2,in2) =
+  ( max x1 x2
+  , case x1 `compare` x2 of
+      EQ -> in1 `max` in2
+      LT -> in2
+      GT -> in1
+  )
+
+minLB :: Ord r => (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
+minLB (x1,in1) (x2,in2) =
+  ( min x1 x2
+  , case x1 `compare` x2 of
+      EQ -> in1 `max` in2
+      LT -> in1
+      GT -> in2
+  )
+
+-- | Convex hull of a list of intervals.
 --
 -- @since 0.6.0
 hulls :: Ord r => [Interval r] -> Interval r
 hulls = foldl' hull empty
+
+-- | Pointwise minimum of two intervals, \( \{ \min(x, y) \mid x \in X, y \in Y  \} \).
+pointwiseMin :: Ord r => Interval r -> Interval r -> Interval r
+pointwiseMin i1 i2
+  | null i1 = empty
+  | null i2 = empty
+  | otherwise = interval
+    (minLB (lowerBound' i1) (lowerBound' i2))
+    (minUB (upperBound' i1) (upperBound' i2))
+
+-- | Pointwise maximum of two intervals, \( \{ \max(x, y) \mid x \in X, y \in Y  \} \).
+pointwiseMax :: Ord r => Interval r -> Interval r -> Interval r
+pointwiseMax i1 i2
+  | null i1 = empty
+  | null i2 = empty
+  | otherwise = interval
+    (maxLB (lowerBound' i1) (lowerBound' i2))
+    (maxUB (upperBound' i1) (upperBound' i2))
 
 -- | Is the interval single point?
 --

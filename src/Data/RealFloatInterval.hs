@@ -57,6 +57,8 @@ module Data.RealFloatInterval
   , intersections
   , hull
   , hulls
+  , pointwiseMin
+  , pointwiseMax
 
   -- * Map
   , mapMonotonic
@@ -78,7 +80,7 @@ module Data.RealFloatInterval
   ) where
 
 import Data.ExtendedReal
-import Data.Interval (null, isSingleton, extractSingleton, isSubsetOf, isProperSubsetOf, isConnected, (<!), (<=!), (==!), (>=!), (>!), (/=!), (<?), (<=?), (==?), (>=?), (>?), (/=?), (<??), (<=??), (==??), (>=??), (>??), (/=??), intersection, intersections, hull, hulls, pickup, simplestRationalWithin, relate, restrictMapKeysToInterval, withoutMapKeysFromInterval, intersectionSetAndInterval, differenceSetAndInterval)
+import Data.Interval (null, isSingleton, extractSingleton, isSubsetOf, isProperSubsetOf, isConnected, (<!), (<=!), (==!), (>=!), (>!), (/=!), (<?), (<=?), (==?), (>=?), (>?), (/=?), (<??), (<=??), (==??), (>=??), (>??), (/=??), intersection, intersections, hull, hulls, pickup, simplestRationalWithin, relate, restrictMapKeysToInterval, withoutMapKeysFromInterval, intersectionSetAndInterval, differenceSetAndInterval, pointwiseMin, pointwiseMax)
 import Data.Interval.Internal (Boundary(..), Interval, empty, singleton)
 import qualified Data.Interval.Internal as Internal
 import Prelude hiding (null)
