@@ -95,7 +95,7 @@ instance Hashable IntegerInterval where
     GreaterOrEqual r -> s `hashWithSalt`  (5 :: Int) `hashWithSalt` r
     BothClosed p q   -> s `hashWithSalt`  (6 :: Int) `hashWithSalt` p `hashWithSalt` q
 
--- | closed interval [@l@,@u@]
+-- | Closed interval [@l@,@u@]
 (<=..<=)
   :: Extended Integer -- ^ lower bound @l@
   -> Extended Integer -- ^ upper bound @u@
@@ -112,6 +112,6 @@ instance Hashable IntegerInterval where
     GT -> Empty
 {-# INLINE (<=..<=) #-}
 
--- | empty (contradicting) interval
+-- | Empty (contradicting) interval
 empty :: IntegerInterval
 empty = Empty

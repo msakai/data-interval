@@ -14,8 +14,8 @@
 --
 -- API of this module is strict in the keys, but lazy in the values.
 -- If you need value-strict maps, use "Data.IntervalMap.Strict" instead.
--- The 'IntervalMap' type itself is shared between the lazy and strict modules,
--- meaning that the same 'IntervalMap' value can be passed to functions in
+-- The t'IntervalMap' type itself is shared between the lazy and strict modules,
+-- meaning that the same t'IntervalMap' value can be passed to functions in
 -- both modules (although that is rarely needed).
 --
 -- These modules are intended to be imported qualified, to avoid name

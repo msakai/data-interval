@@ -108,14 +108,15 @@ import qualified GHC.Exts as GHCExts
 
 -- | A Map from non-empty, disjoint intervals over k to values a.
 --
--- Unlike 'IntervalSet', 'IntervalMap' never merge adjacent mappings,
+-- Unlike t'IntervalSet', t'IntervalMap' never merge adjacent mappings,
 -- even if adjacent intervals are connected and mapped to the same value.
 newtype IntervalMap r a = IntervalMap (Map (LB r) (Interval r, a))
   deriving
     ( Eq
     , Ord
-      -- ^ Note that this Ord is derived and not semantically meaningful.
-      -- The primary intended use case is to allow using 'IntervalSet'
+      -- ^ The 'Ord' instance (including 'min' and 'max' functions)
+      -- is derived and not semantically meaningful.
+      -- The primary intended use case is to allow using t'IntervalMap'
       -- in maps and sets that require ordering.
     )
 
@@ -243,7 +244,7 @@ lookupInterval i (IntervalMap m) =
     Just (_, (j, a)) | i `Interval.isSubsetOf` j -> Just a
     _ -> Nothing
 
--- | convex hull of key intervals.
+-- | Convex hull of key intervals.
 span :: Ord k => IntervalMap k a -> Interval k
 span = IntervalSet.span . keysSet
 
@@ -269,7 +270,7 @@ singleton i a
 -- ------------------------------------------------------------------------
 -- Insertion
 
--- | insert a new key and value in the map.
+-- | Insert a new key and value in the map.
 -- If the key is already present in the map, the associated value is
 -- replaced with the supplied value.
 insert :: Ord k => Interval k -> a -> IntervalMap k a -> IntervalMap k a
@@ -319,7 +320,7 @@ update f i m =
       IntervalMap $ Map.unions [m1, Map.mapMaybe (\(j,a) -> (\b -> (j,b)) <$> f a) m2, m3]
 
 -- | The expression (@'alter' f i map@) alters the value @x@ at @i@, or absence thereof.
--- 'alter' can be used to insert, delete, or update a value in a 'IntervalMap'.
+-- 'alter' can be used to insert, delete, or update a value in a t'IntervalMap'.
 alter :: Ord k => (Maybe a -> Maybe a) -> Interval k -> IntervalMap k a -> IntervalMap k a
 alter _ i m | Interval.null i = m
 alter f i m =

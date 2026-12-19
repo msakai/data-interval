@@ -15,10 +15,6 @@
 --
 -- @since 1.2.0
 --
--- For the purpose of abstract interpretation, it might be convenient to use
--- 'Lattice' instance. See also lattices package
--- (<http://hackage.haskell.org/package/lattices>).
---
 -----------------------------------------------------------------------------
 module Data.IntegerInterval
   (
@@ -173,7 +169,7 @@ instance Read IntegerInterval where
     (do ("empty", s) <- lex r
         return (empty, s))
 
--- | smart constructor for 'IntegerInterval'
+-- | Smart constructor for 'IntegerInterval'
 interval
   :: (Extended Integer, Boundary) -- ^ lower bound and whether it is included
   -> (Extended Integer, Boundary) -- ^ upper bound and whether it is included
@@ -181,45 +177,45 @@ interval
 interval (x1,in1) (x2,in2) =
   (if in1 == Closed then x1 else x1 + 1) <=..<= (if in2 == Closed then x2 else x2 - 1)
 
--- | left-open right-closed interval (@l@,@u@]
+-- | Left-open right-closed interval (@l@,@u@]
 (<..<=)
   :: Extended Integer -- ^ lower bound @l@
   -> Extended Integer -- ^ upper bound @u@
   -> IntegerInterval
 (<..<=) lb ub = (lb+1) <=..<= ub
 
--- | left-closed right-open interval [@l@, @u@)
+-- | Left-closed right-open interval [@l@, @u@)
 (<=..<)
   :: Extended Integer -- ^ lower bound @l@
   -> Extended Integer -- ^ upper bound @u@
   -> IntegerInterval
 (<=..<) lb ub = lb <=..<= ub-1
 
--- | open interval (@l@, @u@)
+-- | Open interval (@l@, @u@)
 (<..<)
   :: Extended Integer -- ^ lower bound @l@
   -> Extended Integer -- ^ upper bound @u@
   -> IntegerInterval
 (<..<) lb ub = lb+1 <=..<= ub-1
 
--- | whole real number line (-∞, ∞)
+-- | Whole real number line (-∞, ∞)
 whole :: IntegerInterval
 whole = NegInf <=..<= PosInf
 
--- | singleton set [x,x]
+-- | Singleton set [x,x]
 singleton :: Integer -> IntegerInterval
 singleton x = Finite x <=..<= Finite x
 
--- | intersection of two intervals
+-- | Intersection of two intervals
 intersection :: IntegerInterval -> IntegerInterval -> IntegerInterval
 intersection x1 x2 =
   max (lowerBound x1) (lowerBound x2) <=..<= min (upperBound x1) (upperBound x2)
 
--- | intersection of a list of intervals.
+-- | Intersection of a list of intervals.
 intersections :: [IntegerInterval] -> IntegerInterval
 intersections = foldl' intersection whole
 
--- | convex hull of two intervals
+-- | Convex hull of two intervals
 hull :: IntegerInterval -> IntegerInterval -> IntegerInterval
 hull x1 x2
   | null x1 = x2
@@ -227,7 +223,7 @@ hull x1 x2
 hull x1 x2 =
   min (lowerBound x1) (lowerBound x2) <=..<= max (upperBound x1) (upperBound x2)
 
--- | convex hull of a list of intervals.
+-- | Convex hull of a list of intervals.
 hulls :: [IntegerInterval] -> IntegerInterval
 hulls = foldl' hull empty
 
@@ -299,7 +295,7 @@ memberCount x
         (Finite lb, Finite ub) -> Just (ub - lb + 1)
         _ -> Nothing
 
--- | pick up an element from the interval if the interval is not empty.
+-- | Pick up an element from the interval if the interval is not empty.
 pickup :: IntegerInterval -> Maybe Integer
 pickup x =
   case (lowerBound x, upperBound x) of

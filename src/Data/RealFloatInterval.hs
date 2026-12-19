@@ -89,9 +89,15 @@ infix 5 <..<=
 infix 5 <=..<
 infix 5 <..<
 
+-- | Lower endpoint (/i.e./ greatest lower bound) of the interval,
+-- together with 'Boundary' information.
+-- The result is convenient to use as an argument for 'interval'.
 lowerBound' :: RealFloat r => Interval r -> (r, Boundary)
 lowerBound' = first toRealFloat . Internal.lowerBound'
 
+-- | Upper endpoint (/i.e./ least upper bound) of the interval,
+-- together with 'Boundary' information.
+-- The result is convenient to use as an argument for 'interval'.
 upperBound' :: RealFloat r => Interval r -> (r, Boundary)
 upperBound' = first toRealFloat . Internal.upperBound'
 
@@ -103,13 +109,16 @@ lowerBound = fst . lowerBound'
 upperBound :: RealFloat r => Interval r -> r
 upperBound = fst . upperBound'
 
+-- | Smart constructor for 'Interval'
 interval :: RealFloat r => (r, Boundary) -> (r, Boundary) -> Interval r
 interval lb ub = Internal.interval (first fromRealFloat lb) (first fromRealFloat ub)
 
+-- | Same as 'interval' but swaps the lower and upper bounds when given in
+-- reverse order.
 fromUnorderedBounds :: RealFloat r => (r, Boundary) -> (r, Boundary) -> Interval r
 fromUnorderedBounds lb ub = Internal.fromUnorderedBounds (first fromRealFloat lb) (first fromRealFloat ub)
 
--- | closed interval [@l@,@u@]
+-- | Closed interval [@l@,@u@]
 (<=..<=)
   :: (Ord r, RealFloat r)
   => r -- ^ lower bound @l@
@@ -117,7 +126,7 @@ fromUnorderedBounds lb ub = Internal.fromUnorderedBounds (first fromRealFloat lb
   -> Interval r
 (<=..<=) lb ub = interval (lb, Closed) (ub, Closed)
 
--- | left-open right-closed interval (@l@,@u@]
+-- | Left-open right-closed interval (@l@,@u@]
 (<..<=)
   :: (Ord r, RealFloat r)
   => r -- ^ lower bound @l@
@@ -125,7 +134,7 @@ fromUnorderedBounds lb ub = Internal.fromUnorderedBounds (first fromRealFloat lb
   -> Interval r
 (<..<=) lb ub = interval (lb, Open) (ub, Closed)
 
--- | left-closed right-open interval [@l@, @u@)
+-- | Left-closed right-open interval [@l@, @u@)
 (<=..<)
   :: (Ord r, RealFloat r)
   => r -- ^ lower bound @l@
@@ -133,7 +142,7 @@ fromUnorderedBounds lb ub = Internal.fromUnorderedBounds (first fromRealFloat lb
   -> Interval r
 (<=..<) lb ub = interval (lb, Closed) (ub, Open)
 
--- | open interval (@l@, @u@)
+-- | Open interval (@l@, @u@)
 (<..<)
   :: (Ord r, RealFloat r)
   => r -- ^ lower bound @l@
@@ -141,7 +150,7 @@ fromUnorderedBounds lb ub = Internal.fromUnorderedBounds (first fromRealFloat lb
   -> Interval r
 (<..<) lb ub = interval (lb, Open) (ub, Open)
 
--- | whole real number line (-∞, ∞)
+-- | Whole real number line (-∞, ∞)
 whole :: Ord r => Interval r
 whole = Internal.interval (NegInf, Open) (PosInf, Open)
 

@@ -98,8 +98,9 @@ newtype IntervalSet r = IntervalSet (Map (Extended r) (Interval r))
   deriving
     ( Eq
     , Ord
-      -- ^ Note that this Ord is derived and not semantically meaningful.
-      -- The primary intended use case is to allow using 'IntervalSet'
+      -- ^ The 'Ord' instance (including 'min' and 'max' functions)
+      -- is derived and not semantically meaningful.
+      -- The primary intended use case is to allow using t'IntervalSet'
       -- in maps and sets that require ordering.
     )
 
@@ -214,15 +215,15 @@ instance Ord r => GHCExts.IsList (IntervalSet r) where
 
 -- -----------------------------------------------------------------------
 
--- | whole real number line (-∞, ∞)
+-- | Whole real number line (-∞, ∞)
 whole :: Ord r => IntervalSet r
 whole = singleton $ Interval.whole
 
--- | empty interval set
+-- | Empty interval set
 empty :: Ord r => IntervalSet r
 empty = IntervalSet Map.empty
 
--- | single interval
+-- | Single interval
 singleton :: Ord r => Interval r -> IntervalSet r
 singleton i
   | Interval.null i = empty
@@ -259,7 +260,7 @@ isSubsetOf is1 is2 = all (\i1 -> f i1 is2) (toList is1)
 isProperSubsetOf :: Ord r => IntervalSet r -> IntervalSet r -> Bool
 isProperSubsetOf is1 is2 = isSubsetOf is1 is2 && is1 /= is2
 
--- | convex hull of a set of intervals.
+-- | Convex hull of a set of intervals.
 span :: Ord r => IntervalSet r -> Interval r
 span (IntervalSet m) =
   case Map.minView m of
@@ -326,26 +327,26 @@ delete i (IntervalSet is) = IntervalSet $
           , larger
           ]
 
--- | union of two interval sets
+-- | Union of two interval sets
 union :: Ord r => IntervalSet r -> IntervalSet r -> IntervalSet r
 union is1@(IntervalSet m1) is2@(IntervalSet m2) =
   if Map.size m1 >= Map.size m2
   then Foldable.foldl' (\is i -> insert i is) is1 (toList is2)
   else Foldable.foldl' (\is i -> insert i is) is2 (toList is1)
 
--- | union of a list of interval sets
+-- | Union of a list of interval sets
 unions :: Ord r => [IntervalSet r] -> IntervalSet r
 unions = Foldable.foldl' union empty
 
--- | intersection of two interval sets
+-- | Intersection of two interval sets
 intersection :: Ord r => IntervalSet r -> IntervalSet r -> IntervalSet r
 intersection is1 is2 = difference is1 (complement is2)
 
--- | intersection of a list of interval sets
+-- | Intersection of a list of interval sets
 intersections :: Ord r => [IntervalSet r] -> IntervalSet r
 intersections = Foldable.foldl' intersection whole
 
--- | difference of two interval sets
+-- | Difference of two interval sets
 difference :: Ord r => IntervalSet r -> IntervalSet r -> IntervalSet r
 difference is1 is2 =
   Foldable.foldl' (\is i -> delete i is) is1 (toList is2)
@@ -423,12 +424,15 @@ notB = \case
 
 ------------------------------------------------------------------------------
 
+-- | 'Prelude.foldr' intervals in the set.
 foldr :: Ord r => (Interval r -> b -> b) -> b -> IntervalSet r -> b
 foldr f z (IntervalSet m) = Map.foldr f z m
 
+-- | 'Prelude.foldl'' intervals in the set.
 foldl' :: Ord r => (a -> Interval r -> a) -> a -> IntervalSet r -> a
 foldl' f z (IntervalSet m) = Map.foldl' f z m
 
+-- | 'Prelude.foldMap' intervals in the set.
 foldMap :: (Ord r, Monoid m) => (Interval r -> m) -> IntervalSet r -> m
 foldMap f (IntervalSet m) = Map.foldr (\i acc -> f i `mappend` acc) mempty m
 
@@ -539,7 +543,7 @@ restrictMapKeysToIntervalSet m is@(IntervalSet mi) =
 --------------------------------------------------------------------------------
 
 
--- | Delete keys contained in a given 'IntervalSet' from a 'Map'.
+-- | Delete keys contained in a given t'IntervalSet' from a 'Map'.
 --
 -- >>> withoutMapKeysFromIntervalSet i m == filterKeys (\k -> not (IntervalSet.member k i)) m
 --

@@ -15,8 +15,8 @@
 --
 -- API of this module is strict in both the keys and the values.
 -- If you need value-lazy maps, use "Data.IntervalMap.Lazy" instead.
--- The 'IntervalMap' type itself is shared between the lazy and strict modules,
--- meaning that the same 'IntervalMap' value can be passed to functions in
+-- The t'IntervalMap' type itself is shared between the lazy and strict modules,
+-- meaning that the same t'IntervalMap' value can be passed to functions in
 -- both modules (although that is rarely needed).
 --
 -- These modules are intended to be imported qualified, to avoid name
@@ -153,7 +153,7 @@ whole !a = B.whole a
 singleton :: Ord k => Interval k -> a -> IntervalMap k a
 singleton i !a = B.singleton i a
 
--- | insert a new key and value in the map.
+-- | Insert a new key and value in the map.
 -- If the key is already present in the map, the associated value is
 -- replaced with the supplied value.
 insert :: Ord k => Interval k -> a -> IntervalMap k a -> IntervalMap k a
@@ -186,7 +186,7 @@ update f i m =
       IntervalMap $ Map.unions [m1, Map.mapMaybe (\(j,a) -> (\b -> seq b (j,b)) <$> f a) m2, m3]
 
 -- | The expression (@'alter' f i map@) alters the value @x@ at @i@, or absence thereof.
--- 'alter' can be used to insert, delete, or update a value in a 'IntervalMap'.
+-- 'alter' can be used to insert, delete, or update a value in a t'IntervalMap'.
 alter :: Ord k => (Maybe a -> Maybe a) -> Interval k -> IntervalMap k a -> IntervalMap k a
 alter _ i m | Interval.null i = m
 alter f i m =

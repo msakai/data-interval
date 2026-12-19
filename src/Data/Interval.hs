@@ -18,10 +18,6 @@
 -- this module provides both open and closed intervals and is intended to be used
 -- with 'Rational'.
 --
--- For the purpose of abstract interpretation, it might be convenient to use
--- 'Lattice' instance. See also lattices package
--- (<http://hackage.haskell.org/package/lattices>).
---
 -----------------------------------------------------------------------------
 module Data.Interval
   (
@@ -198,7 +194,7 @@ lowerBound = fst . lowerBound'
 upperBound :: Interval r -> Extended r
 upperBound = fst . upperBound'
 
--- | closed interval [@l@,@u@]
+-- | Closed interval [@l@,@u@]
 (<=..<=)
   :: (Ord r)
   => Extended r -- ^ lower bound @l@
@@ -206,7 +202,7 @@ upperBound = fst . upperBound'
   -> Interval r
 (<=..<=) lb ub = interval (lb, Closed) (ub, Closed)
 
--- | left-open right-closed interval (@l@,@u@]
+-- | Left-open right-closed interval (@l@,@u@]
 (<..<=)
   :: (Ord r)
   => Extended r -- ^ lower bound @l@
@@ -214,7 +210,7 @@ upperBound = fst . upperBound'
   -> Interval r
 (<..<=) lb ub = interval (lb, Open) (ub, Closed)
 
--- | left-closed right-open interval [@l@, @u@)
+-- | Left-closed right-open interval [@l@, @u@)
 (<=..<)
   :: (Ord r)
   => Extended r -- ^ lower bound @l@
@@ -222,7 +218,7 @@ upperBound = fst . upperBound'
   -> Interval r
 (<=..<) lb ub = interval (lb, Closed) (ub, Open)
 
--- | open interval (@l@, @u@)
+-- | Open interval (@l@, @u@)
 (<..<)
   :: (Ord r)
   => Extended r -- ^ lower bound @l@
@@ -230,11 +226,11 @@ upperBound = fst . upperBound'
   -> Interval r
 (<..<) lb ub = interval (lb, Open) (ub, Open)
 
--- | whole real number line (-∞, ∞)
+-- | Whole real number line (-∞, ∞)
 whole :: Ord r => Interval r
 whole = interval (NegInf, Open) (PosInf, Open)
 
--- | intersection of two intervals
+-- | Intersection of two intervals
 intersection :: forall r. Ord r => Interval r -> Interval r -> Interval r
 intersection i1 i2 = interval
   (maxLB (lowerBound' i1) (lowerBound' i2))
@@ -257,13 +253,13 @@ intersection i1 i2 = interval
           GT -> in2
       )
 
--- | intersection of a list of intervals.
+-- | Intersection of a list of intervals.
 --
 -- @since 0.6.0
 intersections :: Ord r => [Interval r] -> Interval r
 intersections = foldl' intersection whole
 
--- | convex hull of two intervals
+-- | Convex hull of two intervals
 hull :: forall r. Ord r => Interval r -> Interval r -> Interval r
 hull x1 x2
   | null x1 = x2
@@ -369,7 +365,7 @@ width x
     (Finite l, Finite u) -> u - l
     _ -> error "Data.Interval.width: unbounded interval"
 
--- | pick up an element from the interval if the interval is not empty.
+-- | Pick up an element from the interval if the interval is not empty.
 pickup :: (Real r, Fractional r) => Interval r -> Maybe r
 pickup i = case (lowerBound' i, upperBound' i) of
   ((NegInf,_), (PosInf,_))             -> Just 0

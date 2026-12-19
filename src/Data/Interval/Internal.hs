@@ -65,7 +65,8 @@ data Interval r
   deriving
     ( Eq
     , Ord
-      -- ^ Note that this Ord is derived and not semantically meaningful.
+      -- ^ The 'Ord' instance (including 'min' and 'max' functions)
+      -- is derived and not semantically meaningful.
       -- The primary intended use case is to allow using 'Interval'
       -- in maps and sets that require ordering.
     )
@@ -198,7 +199,7 @@ instance Hashable r => Hashable (Interval r) where
     RightOpen p q    -> s `hashWithSalt` (10 :: Int) `hashWithSalt` p `hashWithSalt` q
     BothOpen p q     -> s `hashWithSalt` (11 :: Int) `hashWithSalt` p `hashWithSalt` q
 
--- | empty (contradicting) interval
+-- | Empty (contradicting) interval
 empty :: Ord r => Interval r
 empty = Empty
 
@@ -208,11 +209,11 @@ null = \case
   Empty -> True
   _ -> False
 
--- | singleton set [x,x]
+-- | Singleton set [x,x]
 singleton :: Ord r => r -> Interval r
 singleton = Point
 
--- | smart constructor for 'Interval'
+-- | Smart constructor for 'Interval'
 interval
   :: (Ord r)
   => (Extended r, Boundary) -- ^ lower bound and whether it is included
@@ -302,7 +303,7 @@ fromUnorderedBounds = \case
 -- fromList [(31 % 10,1),(5 % 1,2)]
 --
 -- [Performance:]
--- This outperforms 'filterKeys' which is \(O(n)\).
+-- This outperforms 'Map.filterKeys' which is \(O(n)\).
 --
 restrictMapKeysToInterval :: Ord k => Map k a -> Interval k -> Map k a
 restrictMapKeysToInterval m = \case
@@ -333,7 +334,7 @@ restrictMapKeysToInterval m = \case
 -- >>> withoutMapKeysFromInterval (3 <=..< 8.5) m
 -- fromList [((-5) % 2,0),(17 % 2,3)]
 --
--- [Performance:] In practice, this outperforms 'filterKeys'.
+-- [Performance:] In practice, this outperforms 'Map.filterKeys'.
 --
 withoutMapKeysFromInterval :: Ord k => Interval k -> Map k a -> Map k a
 withoutMapKeysFromInterval i m = case i of
