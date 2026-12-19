@@ -582,13 +582,17 @@ appPrec = 10
 rangeOpPrec :: Int
 rangeOpPrec = 5
 
-scaleInterval :: (Num r, Ord r) => r -> Interval r -> Interval r
+scaleInterval :: forall r. (Num r, Ord r) => r -> Interval r -> Interval r
 scaleInterval c x
   | null x = empty
   | otherwise = case compare c 0 of
     EQ -> singleton 0
-    LT -> interval (scaleInf' c ub) (scaleInf' c lb)
-    GT -> interval (scaleInf' c lb) (scaleInf' c ub)
+    LT
+      | (1 :: r) >= 0 -> interval (scaleInf' c ub) (scaleInf' c lb)
+      | otherwise     -> interval (scaleInf' c lb) (scaleInf' c ub)
+    GT
+      | (1 :: r) >= 0 -> interval (scaleInf' c lb) (scaleInf' c ub)
+      | otherwise     -> interval (scaleInf' c ub) (scaleInf' c lb)
   where
     lb = lowerBound' x
     ub = upperBound' x
@@ -779,20 +783,20 @@ cmpLB (x1,in1) (x2,in2) = compare x1 x2 `mappend` compare in2 in1
 scaleInf' :: (Num r, Ord r) => r -> (Extended r, Boundary) -> (Extended r, Boundary)
 scaleInf' a (x1, in1) = (scaleEndPoint a x1, in1)
 
-scaleEndPoint :: (Num r, Ord r) => r -> Extended r -> Extended r
+scaleEndPoint :: forall r. (Num r, Ord r) => r -> Extended r -> Extended r
 scaleEndPoint a e =
   case a `compare` 0 of
     EQ -> 0
     GT ->
       case e of
-        NegInf   -> NegInf
+        NegInf   -> if (1 :: r) >= 0 then NegInf else PosInf
         Finite b -> Finite (a*b)
-        PosInf   -> PosInf
+        PosInf   -> if (1 :: r) >= 0 then PosInf else NegInf
     LT ->
       case e of
-        NegInf   -> PosInf
+        NegInf   -> if (1 :: r) >= 0 then PosInf else NegInf
         Finite b -> Finite (a*b)
-        PosInf   -> NegInf
+        PosInf   -> if (1 :: r) >= 0 then NegInf else PosInf
 
 mulInf' :: (Num r, Ord r) => (Extended r, Boundary) -> (Extended r, Boundary) -> (Extended r, Boundary)
 mulInf' (0, Closed) _ = (0, Closed)
