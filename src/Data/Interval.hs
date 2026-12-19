@@ -299,6 +299,8 @@ hulls :: Ord r => [Interval r] -> Interval r
 hulls = foldl' hull empty
 
 -- | Pointwise minimum of two intervals, \( \{ \min(x, y) \mid x \in X, y \in Y  \} \).
+--
+-- @since 2.1.3
 pointwiseMin :: Ord r => Interval r -> Interval r -> Interval r
 pointwiseMin i1 i2
   | null i1 = empty
@@ -308,6 +310,8 @@ pointwiseMin i1 i2
     (minUB (upperBound' i1) (upperBound' i2))
 
 -- | Pointwise maximum of two intervals, \( \{ \max(x, y) \mid x \in X, y \in Y  \} \).
+--
+-- @since 2.1.3
 pointwiseMax :: Ord r => Interval r -> Interval r -> Interval r
 pointwiseMax i1 i2
   | null i1 = empty

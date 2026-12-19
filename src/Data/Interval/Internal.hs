@@ -249,6 +249,8 @@ interval = \case
 
 -- | Same as 'interval' but swaps the lower and upper bounds when given in
 -- reverse order.
+--
+-- @since 2.1.3
 fromUnorderedBounds
   :: (Ord r)
   => (Extended r, Boundary) -- ^ lower or upper bound and whether it is included
@@ -305,6 +307,7 @@ fromUnorderedBounds = \case
 -- [Performance:]
 -- This outperforms 'Map.filterKeys' which is \(O(n)\).
 --
+-- @since 2.1.3
 restrictMapKeysToInterval :: Ord k => Map k a -> Interval k -> Map k a
 restrictMapKeysToInterval m = \case
   Whole -> m
@@ -336,6 +339,7 @@ restrictMapKeysToInterval m = \case
 --
 -- [Performance:] In practice, this outperforms 'Map.filterKeys'.
 --
+-- @since 2.1.3
 withoutMapKeysFromInterval :: Ord k => Interval k -> Map k a -> Map k a
 withoutMapKeysFromInterval i m = case i of
   Whole -> Map.empty
@@ -371,6 +375,7 @@ withoutMapKeysFromInterval i m = case i of
 --
 -- [Performance:] This outperforms 'Set.filter' which is \(O(n)\).
 --
+-- @since 2.1.3
 intersectionSetAndInterval :: Ord k => Set k -> Interval k -> Set k
 intersectionSetAndInterval s = \case
   Whole -> s
@@ -402,6 +407,7 @@ intersectionSetAndInterval s = \case
 --
 -- [Performance:] In practice, this outperforms 'Set.filter'.
 --
+-- @since 2.1.3
 differenceSetAndInterval :: Ord k => Set k -> Interval k -> Set k
 differenceSetAndInterval s i = case i of
   Whole -> Set.empty

@@ -1,3 +1,14 @@
+2.1.3
+-----
+
+* add `Data.RealFloatInterval` for intervals over data types containing internal infinite values
+* add functions to restrict and delete keys from a `Map` using intervals
+  (#49, thanks to AliceRixte)
+* add folds for `IntervalSet` (#49, thanks to AliceRixte)
+* add `fromUnorderedBounds` (#51, thanks to AliceRixte)
+* add `pointwiseMin` and `pointwiseMax`
+* fix multiplication of intervals for `newtype Down`
+
 2.1.2
 -----
 

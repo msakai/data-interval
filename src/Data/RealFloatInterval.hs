@@ -11,6 +11,7 @@
 -- Stability   :  provisional
 -- Portability :  non-portable (CPP, ScopedTypeVariables, DeriveDataTypeable)
 --
+-- @since 2.1.3
 module Data.RealFloatInterval
   (
   -- * Interval type

@@ -425,14 +425,20 @@ notB = \case
 ------------------------------------------------------------------------------
 
 -- | 'Prelude.foldr' intervals in the set.
+--
+-- @since 2.1.3
 foldr :: Ord r => (Interval r -> b -> b) -> b -> IntervalSet r -> b
 foldr f z (IntervalSet m) = Map.foldr f z m
 
 -- | 'Prelude.foldl'' intervals in the set.
+--
+-- @since 2.1.3
 foldl' :: Ord r => (a -> Interval r -> a) -> a -> IntervalSet r -> a
 foldl' f z (IntervalSet m) = Map.foldl' f z m
 
 -- | 'Prelude.foldMap' intervals in the set.
+--
+-- @since 2.1.3
 foldMap :: (Ord r, Monoid m) => (Interval r -> m) -> IntervalSet r -> m
 foldMap f (IntervalSet m) = Map.foldr (\i acc -> f i `mappend` acc) mempty m
 
@@ -465,6 +471,7 @@ foldFilterMapRatio = 4
 --
 --  This will always have better or similar performance than 'Map.filterKeys'.
 --
+-- @since 2.1.3
 restrictMapKeysToIntervalSet :: Ord k => Map k a -> IntervalSet k -> Map k a
 restrictMapKeysToIntervalSet m is@(IntervalSet mi) =
   if foldFilterMapRatio * Map.size mi <= Map.size m then
@@ -554,6 +561,8 @@ restrictMapKeysToIntervalSet m is@(IntervalSet mi) =
 -- fromList [(31 % 10,1),(5 % 1,2)]
 --
 -- See performance note for 'restrictMapKeysToIntervalSet'.
+--
+-- @since 2.1.3
 withoutMapKeysFromIntervalSet :: Ord k => IntervalSet k -> Map k a -> Map k a
 withoutMapKeysFromIntervalSet is@(IntervalSet mi) m =
   if foldFilterMapRatio * Map.size mi <= Map.size m then
@@ -592,6 +601,8 @@ foldFilterSetRatio = 4
 -- intervals in the IntervalSet.
 --
 --  This will always have better or similar performance than 'Set.filter'.
+--
+-- @since 2.1.3
 intersectionSetAndIntervalSet :: Ord k => Set k -> IntervalSet k -> Set k
 intersectionSetAndIntervalSet s is@(IntervalSet mi) =
   if foldFilterSetRatio * Map.size mi <= Set.size s then
@@ -611,6 +622,8 @@ intersectionSetAndIntervalSet s is@(IntervalSet mi) =
 -- fromList [(-5) % 2,17 % 2]
 --
 -- See performance note for 'intersectionSetAndIntervalSet'.
+--
+-- @since 2.1.3
 differenceSetAndIntervalSet :: Ord k => Set k -> IntervalSet k ->  Set k
 differenceSetAndIntervalSet s is@(IntervalSet mi) =
   if foldFilterSetRatio * Map.size mi <= Set.size s then
